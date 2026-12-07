@@ -3,8 +3,10 @@ File that stores all constants of the code.
 Do not modify unless absolutely sure of what you are doing.
 """
 # ASTRONOMIC
-UA = 149.597e9  # m
-SOLAR_CST = 1.361e3  # W/m^2
+#UA = 149.597e9  # m
+UA=1.49597892e8
+#SOLAR_CST = 1.361e3  # W/m^2
+SOLAR_CST=1.36e3
 YEAR = 86400 * 365  # s (Earth)
 
 # EARTH
@@ -13,143 +15,27 @@ EARTH_ALB = 0.015
 EARTH_DIST = UA  # m
 
 # PHYSICS
-SIGMA = 5.670374419e-8  # Stephan Boltzmann W.m-2.K-4
+#SIGMA = 5.670374419e-8  # Stephan Boltzmann W.m-2.K-4
+SIGMA = 5.67e-8
 RGAS = 8.31446261815324  # Gas constant J.K-1.mol-1
 
 # WATER
 MOL_WATER = 18e-3  # Molar mass of water kg.mol-1
 
-# NAIF
-
-NAIF_DIC = {
-    "Mercury": 199,
-    "Venus": 299,
-    "Earth": 399,
-    "Moon": 301,
-    "Mars": 499,
-    "Phobos": 401,
-    "Deimos": 402,
-    "Jupiter": 599,
-    "Io": 501,
-    "Europa": 502,
-    "Ganymede": 503,
-    "Callisto": 504,
-    "Amalthea": 505,
-    "Himalia": 506,
-    "Elara": 507,
-    "Pasiphae": 508,
-    "Sinope": 509,
-    "Lysithea": 510,
-    "Carme": 511,
-    "Ananke": 512,
-    "Leda": 513,
-    "Thebe": 514,
-    "Adrastea": 515,
-    "Metis": 516,
-    "Callirrhoe": 517,
-    "Themisto": 518,
-    "Megaclite": 519,
-    "Taygete": 520,
-    "Chaldene": 521,
-    "Harpalyke": 522,
-    "Kalyke": 523,
-    "Iocaste": 524,
-    "Erinome": 525,
-    "Isonoe": 526,
-    "Praxidike": 527,
-    "Autonoe": 528,
-    "Thyone": 529,
-    "Hermippe": 530,
-    "Aitne": 531,
-    "Eurydome": 532,
-    "Euanthe": 533,
-    "Euporie": 534,
-    "Orthosie": 535,
-    "Sponde": 536,
-    "Kale": 537,
-    "Pasithee": 538,
-    "Hegemone": 539,
-    "Mneme": 540,
-    "Aoede": 541,
-    "Thelxinoe": 542,
-    "Arche": 543,
-    "Kallichore": 544,
-    "Helike": 545,
-    "Carpo": 546,
-    "Eukelade": 547,
-    "Cyllene": 548,
-    "Kore": 549,
-    "Herse": 550,
-    "Dia": 553,
-    "Saturn": 699,
-    "Mimas": 601,
-    "Enceladus": 602,
-    "Tethys": 603,
-    "Dione": 604,
-    "Rhea": 605,
-    "Titan": 606,
-    "Hyperion": 607,
-    "Iapetus": 608,
-    "Phoebe": 609,
-    "Janus": 610,
-    "Epimetheus": 611,
-    "Helene": 612,
-    "Telesto": 613,
-    "Calypso": 614,
-    "Atlas": 615,
-    "Prometheus": 616,
-    "Pandora": 617,
-    "Pan": 618,
-    "Ymir": 619,
-    "Paaliaq": 620,
-    "Tarvos": 621,
-    "Ijiraq": 622,
-    "Suttungr": 623,
-    "Kiviuq": 624,
-    "Mundilfari": 625,
-    "Albiorix": 626,
-    "Skathi": 627,
-    "Erriapus": 628,
-    "Siarnaq": 629,
-    "Thrymr": 630,
-    "Narvi": 631,
-    "Methone": 632,
-    "Pallene": 633,
-    "Polydeuces": 634,
-    "Daphnis": 635,
-    "Aegir": 636,
-    "Bebhionn": 637,
-    "Bergelmir": 638,
-    "Bestla": 639,
-    "Farbauti": 640,
-    "Fenrir": 641,
-    "Fornjot": 642,
-    "Hati": 643,
-    "Hyrrokkin": 644,
-    "Kari": 645,
-    "Loge": 646,
-    "Skoll": 647,
-    "Surtur": 648,
-    "Anthe": 649,
-    "Jarnsaxa": 650,
-    "Greip": 651,
-    "Tarqeq": 652,
-    "Aegaeon": 653,
-    "Uranus": 799,
-    "Ariel": 701,
-    "Umbriel": 702,
-    "Titania": 703,
-    "Oberon": 704,
-    "Miranda": 705,
-    "Cordelia": 706,
-    "Ophelia": 707,
-    "Bianca": 708,
-    "Cressida": 709,
-    "Desdemona": 710,
-    "Juliet": 711,
-    "Portia": 712,
-    "Rosalind": 713,
-    "Belinda": 714,
-    "Puck": 715
-}
-
+# METAMORPHISM
+P_WATER_TRIPLE = 611.73  # (Pa) for triple pt of water
+T_WATER_TRIPLE = 273.16  # (K) for triple pt of water
+D_VAPOR_AIR = 21.0e-6  # (m2/s) diff of water vapor in air Collbeck 93
+D_VAPOR_SNOW = 85.0e-6  # (m2/s) diff of water vapor in snow (ok for ice?)
+K_ICE = 2.2  # Conductivity of ice (W.m-1.K-1)
+K_AIR = K_ICE / 100  # Conductivity of air (W.m-1.K-1)
+RHO_ICE = 917  # density pure ice SI (valid for T=0 C only!!)
+LSUB_ICE = 2.838e6  # (J/kg) latent heat sublimation of ice
+R_ICE = 461.9  # (?) gas constant for ice
+GAMMA_S = 0.06  # (J/m2) surfance tension /!\ may vary in litt
+## SNOWPACK PARAMS
+FGG = 3  # geom factor eq9 snowpackII
+FGB = 0.35  # geom factor eq14 snowpackII
+NSGZ = 0.15e-3  # (m) new snow grain size
+PSAT_C2 = 21.88  # empirical coeff found in Murrar1966
+PSAT_C3 = 7.66  # empirical coeff found in Murrar1966
